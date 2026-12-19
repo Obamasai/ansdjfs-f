@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeFlow</title>
+<meta name="claude:search" content="LifeFlow is a personal life management app with tasks, a two-week calendar, relationship reminders, habits, goals, discovery ideas, a private journal and a Workflow AI thinking partner.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F8F5;--surf:#FFFFFF;--text:#171717;--muted:#858585;--line:#EAEAEA;--acc:#426B55;--acc-soft:#E8F0EB;--fg:#FFFFFF}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#111210;--surf:#191A18;--text:#F5F5F0;--muted:#92958E;--line:#292B27;--acc:#8DB69A;--acc-soft:#1F2B23;--fg:#111210}}
+html[data-theme="dark"]{--bg:#111210;--surf:#191A18;--text:#F5F5F0;--muted:#92958E;--line:#292B27;--acc:#8DB69A;--acc-soft:#1F2B23;--fg:#111210}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;min-height:100dvh;font-size:15px;line-height:1.5}
+aside{width:220px;padding:20px 14px;border-right:1px solid var(--line);background:var(--surf);display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;flex:none}
+.logo{font-weight:700;letter-spacing:-.01em;padding:6px 10px 18px;color:var(--acc);white-space:nowrap}
+nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nb{all:unset;cursor:pointer;padding:8px 10px;border-radius:10px;color:var(--muted);display:flex;gap:10px;align-items:center;transition:.15s;white-space:nowrap}
+.nb:hover{background:var(--bg);color:var(--text)}
+.nb.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.i{width:18px;text-align:center}
+body.col aside{width:72px}body.col .lbl,body.col .logo{display:none}
+main{flex:1;padding:36px clamp(16px,4vw,48px);max-width:1100px;min-width:0}
+h1{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+h3{margin:0 0 12px;font-size:15px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid2>.card{margin-bottom:16px}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{width:100%;min-height:110px;resize:vertical}
+button{font:inherit;cursor:pointer}
+form button{background:var(--acc);color:var(--fg);border:0;border-radius:10px;padding:9px 16px;font-weight:600;transition:.15s;white-space:nowrap}
+form button:hover{opacity:.9}
+form button:disabled{opacity:.4;cursor:default}
+button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1;min-width:160px}
+.form{display:flex;flex-direction:column;gap:10px}
+.trow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border:0}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.trow.done span{text-decoration:line-through;color:var(--muted)}
+.chk{width:20px;height:20px;border-radius:7px;border:1.5px solid var(--muted);background:none;color:var(--acc);padding:0;display:grid;place-items:center;font-size:12px;flex:none}
+.trow.done .chk{background:var(--acc);border-color:var(--acc);color:var(--fg)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.p-high{background:#C0564B}.p-medium{background:#D4A23A}.p-low{background:#8DB69A}
+.x{background:none;border:0;color:var(--muted);font-size:18px;padding:0 4px}
+.x:hover{color:#C0564B}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);text-decoration:none;display:inline-block}
+.chip.on{color:var(--acc);border-color:var(--acc);background:var(--acc-soft)}
+.empty{color:var(--muted);padding:18px 0;text-align:center}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.week{display:flex;gap:4px}
+.week .d{width:12px;height:12px;border-radius:4px;background:var(--line);display:block}
+.week .d.on{background:var(--acc)}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
+#chat{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;max-height:52vh;overflow:auto}
+.msg{max-width:78%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--acc);color:var(--fg)}
+.msg.ai{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.entry{padding:14px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;animation:up .25s ease;z-index:9}
+@keyframes up{from{opacity:0;transform:translate(-50%,8px)}}
+@media(max-width:720px){
+body{flex-direction:column}
+aside{width:100%;height:auto;position:static;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}
+.logo{padding:0 10px 0 4px;font-size:14px}
+nav{flex-direction:row;flex:initial}
+.foot{display:none}
+main{padding:22px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.msg{max-width:92%}
+input,select,textarea{font-size:16px}
+.trow{flex-wrap:wrap}
+.tt{min-width:60%}
+.chip,.chk,.x,form button,.nb{min-height:40px}
+.x{min-width:40px}
+#chat{max-height:60vh}
+aside{padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+.grid2{grid-template-columns:1fr}
+.card{padding:16px}
+.row input{flex:1 1 180px}
+.toast{bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:90vw;text-align:center}
+}
+@media(min-width:721px) and (max-width:1024px){aside{width:190px}main{padding:28px 24px}}
+@media(max-width:380px){h1{font-size:24px}.logo{display:none}aside{padding:8px}.lbl{font-size:13px}.card{padding:14px}}
+@media(hover:hover){.nb:hover,.chip:hover{opacity:.9}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">LifeFlow</div>
+  <nav id="nav"></nav>
+  <div class="foot"><button class="nb" data-a="collapse"><span class="i">⇤</span><span class="lbl">Collapse</span></button></div>
+</aside>
+<main><div id="view"></div></main>
+<div id="toasts"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-CA');
+const addDays=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toLocaleDateString('en-CA')};
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const PR={high:0,medium:1,low:2};
+const CATS=['Personal','Work','Studies','Family','Health','Learning','Other'];
+const TYPES=['Family','Friends','Partner','Colleagues','Mentors','Other'];
+const PROMPTS=['Help me plan my day.','What should I focus on this week?','Suggest a new skill I could learn.','Help me organize my goals.','What have I been neglecting lately?','Give me ideas for this weekend.'];
+const JP=['What went well today?','What did I learn?','Who did I connect with?','What could I improve tomorrow?','What am I grateful for?'];
+const DISC=[
+{c:'Hobbies',t:'Photography',d:'Turn ordinary moments into a small visual story.',w:'You enjoy noticing details.',df:'Easy',tm:'30 min/week',s:'Take ten photos of one object at different times of day.'},
+{c:'Hobbies',t:'Gardening',d:'Grow something you can eat, touch and watch change.',w:'It builds patience and a daily rhythm.',df:'Easy',tm:'15 min/week',s:'Plant herbs in a pot on a sunny windowsill.'},
+{c:'Hobbies',t:'Chess',d:'A sharp, portable way to train focused thinking.',w:'Good for quiet, strategic minds.',df:'Medium',tm:'20 min/week',s:'Solve three puzzles on a free puzzle site.'},
+{c:'Skills',t:'Public speaking',d:'Get comfortable sharing ideas with a room.',w:'Clear communication helps every area of life.',df:'Medium',tm:'1 hr/week',s:'Record a two-minute talk on a topic you know well.'},
+{c:'Skills',t:'Financial literacy',d:'Understand budgets, saving and investing basics.',w:'Money decisions get easier with clarity.',df:'Easy',tm:'30 min/week',s:'Track every expense for one week.'},
+{c:'Skills',t:'Programming',d:'Build small things that solve real problems.',w:'Good for people who like to tinker.',df:'Medium',tm:'4 hrs/week',s:'Write a script that renames a folder of files.'},
+{c:'Experiences',t:'Volunteer',d:'Spend a few hours helping a local cause.',w:'Connection and purpose often grow from service.',df:'Easy',tm:'2 hrs/month',s:'Look up a local library or food bank that needs help.'},
+{c:'Experiences',t:'Explore nature',d:'Take a slow walk somewhere you have never been.',w:'Fresh air resets focus and mood.',df:'Easy',tm:'1 hr/week',s:'Pick one park or trail within 20 minutes of home.'}
+];
+const NAV=[['overview','◐','Overview'],['tasks','✓','My Tasks'],['calendar','▦','Calendar'],['people','♡','Relationships'],['growth','↗','Growth'],['discover','✦','Discover'],['ai','✧','AI Assistant'],['journal','✎','Journal'],['settings','⚙','Settings']];
+
+const DEF={name:'',tasks:[],people:[],habits:[],goals:[],journal:[],chat:[],theme:'system',bal:{'Productivity':50,'Relationships':50,'Learning':50,'Health & wellbeing':50,'Personal interests':50}};
+let S;try{S=JSON.parse(localStorage.getItem('iw'))}catch(e){}
+S={...DEF,...(S||{})};
+let cur='overview',tf='today',jq='',editJ=null,armed=false,dc='All',AI;
+
+const save=()=>{try{localStorage.setItem('iw',JSON.stringify(S))}catch(e){toast('Could not save on this device')}};
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),2400)};
+const commit=m=>{save();if(m)toast(m);render()};
+const applyTheme=()=>{S.theme==='system'?document.documentElement.removeAttribute('data-theme'):document.documentElement.dataset.theme=S.theme};
+const overdue=p=>!p.last||(Date.now()-new Date(p.last))/864e5>(p.freq||14);
+const untilBday=b=>{const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());let d=new Date(n.getFullYear(),+b.slice(5,7)-1,+b.slice(8,10));if(d<t)d.setFullYear(d.getFullYear()+1);return Math.round((d-t)/864e5)};
+
+function trow(t,edit){return `<div class="trow ${t.done?'done':''}"><button class="chk" data-a="toggle" data-id="${t.id}" aria-label="Complete">${t.done?'✓':''}</button><div class="tt"><span>${esc(t.t)}</span><small class="muted">${esc(t.cat)}${t.due?' · '+fmt(t.due):''}</small></div>${edit?`<input type="date" value="${t.due||''}" data-c="due" data-id="${t.id}" style="width:auto"><select data-c="pri" data-id="${t.id}" style="width:auto">${['high','medium','low'].map(p=>`<option ${p===t.pri?'selected':''}>${p}</option>`).join('')}</select>`:`<span class="dot p-${t.pri}" title="${t.pri}"></span>`}<button class="x" data-a="delTask" data-id="${t.id}" aria-label="Delete">×</button></div>`}
+
+function insight(){const td=today(),due=S.tasks.filter(t=>!t.done&&t.due===td).length,re=S.people.filter(overdue);
+if(due>3)return `You have ${due} tasks due today. Finish the most important one before starting anything new.`;
+if(!S.goals.length)return 'You have no goals yet. Pick one small thing you want to grow this month. Even 15 minutes a day counts.';
+if(!S.habits.length)return "You haven't built a daily habit yet. Try one tiny one, like reading a single page tonight.";
+if(re.length)return `${esc(re[0].n)} may be due for a message. A short check-in can mean a lot.`;
+if(S.journal.length&&(Date.now()-new Date(S.journal[0].date))/864e5>3)return "It's been a few days since your last journal entry. Writing down one thing that went well can help you notice progress.";
+return 'You are in a good rhythm. Keep the momentum light and steady.'}
+
+const AUTO=['Productivity','Relationships','Learning','Health & wellbeing','Personal interests'];
+function balance(){const td=today(),wk=Date.now()-7*864e5;const doneWk=S.tasks.filter(t=>t.done&&t.doneOn&&new Date(t.doneOn+'T00:00')>=wk).length;const late=S.tasks.filter(t=>!t.done&&t.due&&t.due<td).length;const pr=doneWk+late?Math.round(doneWk/(doneWk+late)*100):0;const rel=S.people.length?Math.round(S.people.filter(p=>!overdue(p)).length/S.people.length*100):0;const lrn=S.goals.length?Math.round(S.goals.reduce((n,g)=>n+g.p,0)/S.goals.length):0;const wkDays=[...Array(7)].map((_,i)=>addDays(i-6));const logged=S.habits.reduce((n,h)=>n+wkDays.filter(d=>h.days[d]).length,0);const hlth=S.habits.length?Math.round(logged/(S.habits.length*7)*100):0;const jd=new Set(S.journal.map(e=>e.date).filter(d=>wkDays.includes(d))).size;const ints=Math.round(jd/7*100);return {Productivity:pr,Relationships:rel,Learning:lrn,'Health & wellbeing':hlth,'Personal interests':ints}}
+function vOverview(){
+if(!S.name)return `<div class="card" style="max-width:520px;margin-top:40px"><h1>Welcome to LifeFlow.</h1><p class="muted" style="margin:8px 0 16px">Let's create a life that works for you. What should we call you?</p><form data-f="name" class="row"><input name="n" placeholder="Your first name" required><button>Continue</button></form></div>`;
+const td=today(),hr=new Date().getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+const due=S.tasks.filter(t=>t.due===td),done=due.filter(t=>t.done).length+S.habits.filter(x=>x.days[td]).length,tot=due.length+S.habits.length,pct=tot?Math.round(done/tot*100):0;
+const focus=S.tasks.filter(t=>!t.done&&t.due&&t.due<=td).sort((a,b)=>PR[a.pri]-PR[b.pri]).slice(0,5);
+const up=S.tasks.filter(t=>!t.done&&t.due>td).sort((a,b)=>a.due<b.due?-1:1).slice(0,4).map(t=>({l:t.t,s:fmt(t.due)+' · task'}));
+const bd=S.people.filter(p=>p.bday).map(p=>({p,d:untilBday(p.bday)})).filter(x=>x.d<=30).sort((a,b)=>a.d-b.d).map(x=>({l:x.p.n+"'s birthday",s:x.d?`in ${x.d} days`:'today 🎉'}));
+const re=S.people.filter(overdue).map(p=>({l:'Reconnect with '+p.n,s:'a good time to reach out'}));
+const items=[...up,...bd,...re].slice(0,7);
+return `<header><p class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>${g}, ${esc(S.name)}.</h1><p class="muted" style="margin-bottom:24px">Let's make today count.</p></header>
+<div class="grid2">
+ <section class="card"><h3>Today's Focus</h3>
+  <form data-f="task" class="row" style="margin-bottom:10px"><input name="t" placeholder="Finish mathematics homework tomorrow" autocomplete="off"><button>Add</button></form>
+  ${focus.length?focus.map(t=>trow(t)).join(''):'<div class="empty">Nothing urgent. Add a task, or enjoy the space.</div>'}
+ </section>
+ <section class="card"><h3>Daily Progress</h3>
+  <div class="row" style="gap:20px;flex-wrap:nowrap"><svg width="104" height="104" viewBox="0 0 96 96" style="flex:none"><circle cx="48" cy="48" r="40" stroke="var(--line)" stroke-width="8" fill="none"/><circle cx="48" cy="48" r="40" stroke="var(--acc)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="${251.3*(1-pct/100)}" transform="rotate(-90 48 48)" style="transition:stroke-dashoffset .6s"/><text x="48" y="54" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text)">${pct}%</text></svg>
+  <div><p><b>${done}</b> of ${tot} done today</p><p class="muted" style="font-size:14px;margin-top:4px">${tot?(tot-done?`${tot-done} left. One step at a time.`:'Everything for today is done. Well played.'):'Add a task or habit to start tracking your day.'}</p></div></div>
+ </section>
+</div>
+<div class="grid2">
+ <section class="card"><h3>Life Balance</h3>${Object.entries(balance()).map(([k,v])=>{const auto=AUTO.includes(k);return `<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between;font-size:14px;margin-bottom:4px"><span>${esc(k)}</span>${auto?'<span class="muted" style="font-size:12px">Auto</span>':''}</div><div class="bar"><i style="width:${v}%"></i></div>${auto?'':`<input type="range" min="0" max="100" value="${v}" data-c="bal" data-k="${esc(k)}" style="width:100%;padding:0;margin-top:4px;accent-color:var(--acc)">`}</div>`}).join('')}<p class="muted" style="font-size:12px">All five areas update automatically from your tasks, goals, habits, contacts and journal.</p></section>
+ <section class="card" style="background:var(--acc-soft);border-color:transparent"><h3>Your Daily Insight</h3><p>${insight()}</p></section>
+</div>
+<section class="card"><h3>Upcoming</h3>${items.length?items.map(i=>`<div class="trow"><div class="tt"><span>${esc(i.l)}</span><small class="muted">${esc(i.s)}</small></div></div>`).join(''):'<div class="empty">Nothing coming up. Quiet days matter too.</div>'}</section>`}
+
+function vTasks(){const td=today();const L={inbox:'Inbox',today:'Today',upcoming:'Upcoming',done:'Completed',all:'All Tasks'};
+const list=S.tasks.filter(t=>tf==='inbox'?!t.due&&!t.done:tf==='today'?t.due&&t.due<=td&&!t.done:tf==='upcoming'?t.due&&t.due>td&&!t.done:tf==='done'?t.done:true);
+return `<h1>My Tasks</h1><p class="muted" style="margin-bottom:20px">Capture it fast, organize it later.</p>
+<form data-f="task" class="card form"><input name="t" placeholder="Finish mathematics homework tomorrow" required autocomplete="off"><div class="row"><select name="pri"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select><select name="cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><input type="date" name="due" style="flex:0 0 auto;width:auto"><button>Add task</button></div></form>
+<div class="tabs">${Object.entries(L).map(([k,v])=>`<button class="chip ${tf===k?'on':''}" data-a="filter" data-id="${k}">${v}</button>`).join('')}</div>
+<section class="card">${list.length?list.map(t=>trow(t,true)).join(''):'<div class="empty">Nothing on your plate yet. Add your first task.</div>'}</section>`}
+
+function vCal(){return `<h1>Calendar</h1><p class="muted" style="margin-bottom:20px">Your next two weeks at a glance.</p>
+<form data-f="event" class="card row"><input name="t" placeholder="Dentist appointment, project deadline…" required><input type="date" name="due" required style="flex:0 0 auto;width:auto"><button>Add to calendar</button></form>
+${Array.from({length:14},(_,i)=>{const ds=addDays(i),ts=S.tasks.filter(t=>t.due===ds);return `<section class="card" style="padding:14px 18px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:14px">${new Date(ds+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</b>${i===0?'<span class="badge">Today</span>':''}</div>${ts.length?ts.map(t=>trow(t)).join(''):'<p class="muted" style="font-size:14px">Free day.</p>'}</section>`}).join('')}`}
+
+function vPeople(){return `<h1>Relationships</h1><p class="muted" style="margin-bottom:20px">The people who matter, kept close.</p>
+<form data-f="person" class="card form"><div class="row"><input name="n" placeholder="Name" required><select name="type">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select><input type="date" name="bday" title="Birthday" style="flex:0 0 auto;width:auto"><select name="freq"><option value="7">Every week</option><option value="14" selected>Every two weeks</option><option value="30">Monthly</option><option value="90">Every 3 months</option></select></div><div class="row"><input name="notes" placeholder="Notes: interests, upcoming exams, things to ask about"><button>Add person</button></div></form>
+<div style="height:16px"></div>
+${S.people.length?`<div class="grid2">${S.people.map(p=>`<section class="card"><div class="row" style="justify-content:space-between"><b>${esc(p.n)}</b><span class="badge">${esc(p.type)}</span></div>${p.notes?`<p class="muted" style="font-size:14px;margin:8px 0">${esc(p.notes)}</p>`:''}<p style="font-size:13px;margin:6px 0">${p.last?'Last talked '+fmt(p.last):'No contact logged yet'}${p.bday?' · Birthday '+fmt(p.bday):''}</p>${overdue(p)?'<p style="font-size:13px;color:var(--acc);margin:6px 0">A good time to reconnect.</p>':''}<div class="row" style="justify-content:space-between;margin-top:10px"><button class="chip" data-a="contact" data-id="${p.id}">Log contact today</button><button class="x" data-a="delPerson" data-id="${p.id}" aria-label="Remove">×</button></div></section>`).join('')}</div>`:'<section class="card"><div class="empty">Your important people belong here. Start by adding someone.</div></section>'}`}
+
+function vGrowth(){const td=today(),week=[...Array(7)].map((_,i)=>addDays(i-6));
+return `<h1>Growth</h1><p class="muted" style="margin-bottom:20px">Every skill starts somewhere.</p>
+<div class="grid2">
+<section class="card"><h3>Habits</h3>
+<form data-f="habit" class="row" style="margin-bottom:12px"><input name="n" placeholder="e.g. Read 10 pages" required><button>Add</button></form>
+${S.habits.length?S.habits.map(h=>`<div class="trow"><div class="tt"><span>${esc(h.n)}</span><div class="week" style="margin-top:6px">${week.map(d=>`<i class="d ${h.days[d]?'on':''}" title="${fmt(d)}"></i>`).join('')}</div></div><button class="chip ${h.days[td]?'on':''}" data-a="habit" data-id="${h.id}">${h.days[td]?'Done today':'Mark today'}</button><button class="x" data-a="delHabit" data-id="${h.id}" aria-label="Delete">×</button></div>`).join(''):'<div class="empty">Start with one small habit. Consistency beats intensity.</div>'}
+</section>
+<section class="card"><h3>Goals & Skills</h3>
+<form data-f="goal" class="form" style="margin-bottom:12px"><div class="row"><input name="t" placeholder="e.g. Become comfortable with Python" required><select name="type"><option>Short-term</option><option>Monthly</option><option>Yearly</option><option>Long-term</option></select></div><button style="align-self:flex-end">Add goal</button></form>
+${S.goals.length?S.goals.map(g=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><span><b style="font-weight:600">${esc(g.t)}</b> <span class="muted" style="font-size:12px">${esc(g.type)} · ${g.p}%</span></span><button class="x" data-a="delGoal" data-id="${g.id}" aria-label="Delete">×</button></div><div class="bar" style="margin:8px 0 4px"><i style="width:${g.p}%"></i></div><input type="range" min="0" max="100" value="${g.p}" data-c="prog" data-id="${g.id}" style="width:100%;padding:0;accent-color:var(--acc)"></div>`).join(''):'<div class="empty">Set a goal you can feel good about making progress on.</div>'}
+</section></div>`}
+
+function vDiscover(){const cats=['All','Hobbies','Skills','Experiences'];
+return `<h1>Discover</h1><p class="muted" style="margin-bottom:20px">Small experiments to find what lights you up.</p>
+<div class="tabs">${cats.map(c=>`<button class="chip ${dc===c?'on':''}" data-a="dcat" data-id="${c}">${c}</button>`).join('')}</div>
+<div class="grid2">${DISC.map((d,i)=>({...d,i})).filter(d=>dc==='All'||d.c===dc).map(d=>`<section class="card"><div class="row" style="justify-content:space-between"><span class="badge">${d.c}</span><span class="muted" style="font-size:12px">${d.df} · ${d.tm}</span></div><h3 style="margin:12px 0 4px;font-size:17px">${esc(d.t)}</h3><p style="margin-bottom:8px">${esc(d.d)}</p><p class="muted" style="font-size:14px;margin-bottom:8px">${esc(d.w)}</p><p style="font-size:14px;margin-bottom:14px"><b>First step:</b> ${esc(d.s)}</p><div class="row"><button data-a="addGoal" data-id="${d.i}">Add to My Goals</button><a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(d.t)}" target="_blank" rel="noopener">Explore More</a></div></section>`).join('')}</div>`}
+
+function vAI(){
+const state=AI===undefined?'<div class="card"><p class="muted">Connecting Workflow AI…</p></div>':!AI?'<div class="card"><p>Workflow AI is not connected in this view yet. Everything else in Idea Workflow works normally.</p></div>':'';
+const msgs=S.chat.map((m,i)=>`<div class="msg ${m.role==='user'?'user':'ai'}" ${m.role!=='user'&&i===S.chat.length-1?'id="stream"':''}>${esc(m.content)||'…'}</div>`).join('');
+return `<h1>AI Assistant</h1><p class="muted" style="margin-bottom:20px">Your thinking partner for everyday life.</p>${state}
+<div class="tabs">${PROMPTS.map(p=>`<button class="chip" data-a="prompt" data-text="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+<section class="card"><div id="chat">${msgs||'<div class="empty">Ask me to plan your day, review your goals, or suggest something new.</div>'}</div>
+<form data-f="chat" class="row"><input name="m" placeholder="Ask anything about your week…" autocomplete="off" ${AI?'':'disabled'}><button ${AI?'':'disabled'}>Send</button><button type="button" class="ghost" data-a="clearChat">Clear</button></form></section>`}
+
+function vJournal(){const ed=editJ&&S.journal.find(e=>e.id===editJ);
+return `<h1>Journal</h1><p class="muted" style="margin-bottom:20px">A distraction-free place to reflect.</p>
+<section class="card"><form data-f="journal" class="form"><textarea id="jtxt" name="text" placeholder="What's on your mind?" required>${esc(ed?ed.text:'')}</textarea><div class="tabs" style="margin:0">${JP.map(p=>`<button type="button" class="chip" data-a="jprompt" data-text="${esc(p)}">${esc(p)}</button>`).join('')}</div><div class="row"><input name="tags" placeholder="Tags, comma separated" value="${esc(ed?ed.tags.join(', '):'')}"><button>${ed?'Update entry':'Save entry'}</button>${ed?'<button type="button" class="ghost" data-a="cancelJ">Cancel</button>':''}</div></form></section>
+<div style="margin:20px 0 8px"><input id="jq" placeholder="Search entries" value="${esc(jq)}" style="width:100%"></div>
+<section class="card"><div id="jlist"></div></section>`}
+
+function vSettings(){return `<h1>Settings</h1><p class="muted" style="margin-bottom:20px">Make Idea Workflow yours.</p>
+<section class="card form" style="max-width:520px"><h3>Account</h3><label class="muted" style="font-size:13px">Preferred name<input data-c="name" value="${esc(S.name)}" style="width:100%;margin-top:4px"></label>
+<h3 style="margin-top:8px">Appearance</h3><select data-c="theme" style="width:100%"><option value="system" ${S.theme==='system'?'selected':''}>System</option><option value="light" ${S.theme==='light'?'selected':''}>Light</option><option value="dark" ${S.theme==='dark'?'selected':''}>Dark</option></select>
+<h3 style="margin-top:8px">Privacy</h3><p class="muted" style="font-size:14px">Everything you write stays in this browser on this device. Nothing is shared with other people.</p>
+<div><button class="ghost" data-a="reset">${armed?'Click again to erase everything':'Erase all data on this device'}</button></div></section>`}
+
+const VIEWS={overview:vOverview,tasks:vTasks,calendar:vCal,people:vPeople,growth:vGrowth,discover:vDiscover,ai:vAI,journal:vJournal,settings:vSettings};
+function renderNav(){$('#nav').innerHTML=NAV.map(([k,i,l])=>`<button class="nb ${cur===k?'on':''}" data-a="go" data-id="${k}"><span class="i">${i}</span><span class="lbl">${l}</span></button>`).join('')}
+function drawJList(){const el=$('#jlist');if(!el)return;const q=jq.toLowerCase();
+const list=S.journal.filter(e=>!q||e.text.toLowerCase().includes(q)||e.tags.some(t=>t.toLowerCase().includes(q)));
+el.innerHTML=list.length?list.map(e=>`<div class="entry"><div class="row" style="justify-content:space-between"><small class="muted">${fmt(e.date)}</small><span class="row" style="gap:4px">${e.tags.map(t=>`<span class="badge">${esc(t)}</span>`).join('')}</span></div><p style="white-space:pre-wrap;margin:8px 0">${esc(e.text)}</p><div class="row" style="gap:6px"><button class="chip" data-a="editJ" data-id="${e.id}">Edit</button><button class="chip" data-a="delJ" data-id="${e.id}">Delete</button></div></div>`).join(''):`<div class="empty">${q?'No entries match your search.':'Your journal is a quiet place. Write what went well today.'}</div>`}
+function render(){renderNav();$('#view').innerHTML=VIEWS[cur]();if(cur==='journal')drawJList();if(cur==='ai'){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}}
+
+function context(){const td=today(),due=S.tasks.filter(t=>!t.done&&t.due&&t.due<=td).map(t=>t.t),open=S.tasks.filter(t=>!t.done).length;
+return `You are Workflow AI inside LifeFlow, a personal life-management app. Be a thoughtful thinking partner. Give specific, actionable recommendations in a few short lines, not generic motivational quotes. Never rank or score people. Do not invent facts beyond the data below.\n\nToday: ${td}. User name: ${S.name||'friend'}.\nDue or overdue tasks: ${due.join('; ')||'none'}. Open tasks total: ${open}.\nGoals: ${S.goals.map(g=>`${g.t} (${g.p}%)`).join('; ')||'none'}.\nHabits: ${S.habits.map(h=>`${h.n} (${Object.keys(h.days).length} days logged)`).join('; ')||'none'}.\nPeople to reconnect with: ${S.people.filter(overdue).map(p=>p.n).join(', ')||'none'}.\nLatest journal excerpt: ${(S.journal[0]?.text||'none').slice(0,200)}`}
+
+async function send(text){
+if(!AI||!text)return;
+const ai={role:'assistant',content:''};
+const hist=S.chat.slice(-10).map(m=>({role:m.role,content:m.content}));
+hist.push({role:'user',content:context()+'\n\nUser message: '+text});
+S.chat.push({role:'user',content:text},ai);S.chat=S.chat.slice(-40);
+render();
+try{
+const out=await AI(hist,{cache:false,onText:({text:t})=>{ai.content=t;const el=$('#stream');if(el)el.textContent=t}});
+ai.content=out.text||'…';
+}catch(e){
+ai.content=e&&e.code==='not_granted'?'Workflow AI needs your permission to run here. Allow it when prompted, then try again.':e&&e.code==='rate_limited'?'You have reached the AI limit for now. Try again a little later.':'Something went wrong. Please try again.';
+}
+save();render();
+}
+
+const ACT={
+go:id=>{cur=id;render();scrollTo(0,0)},
+collapse:()=>document.body.classList.toggle('col'),
+toggle:id=>{const t=S.tasks.find(x=>x.id===id);t.done=!t.done;t.doneOn=t.done?today():null;commit()},
+delTask:id=>{S.tasks=S.tasks.filter(x=>x.id!==id);commit('Task deleted')},
+filter:id=>{tf=id;render()},
+contact:id=>{S.people.find(x=>x.id===id).last=today();commit('Logged. Nice to reconnect.')},
+delPerson:id=>{S.people=S.people.filter(x=>x.id!==id);commit('Removed')},
+habit:id=>{const h=S.habits.find(x=>x.id===id),t=today();if(h.days[t])delete h.days[t];else h.days[t]=1;commit()},
+delHabit:id=>{S.habits=S.habits.filter(x=>x.id!==id);commit('Habit removed')},
+delGoal:id=>{S.goals=S.goals.filter(x=>x.id!==id);commit('Goal removed')},
+addGoal:id=>{const d=DISC[id];S.goals.push({id:uid(),t:d.t,type:'Short-term',p:0});commit('Added to your goals')},
+dcat:id=>{dc=id;render()},
+prompt:(id,el)=>send(el.dataset.text),
+clearChat:()=>{S.chat=[];commit()},
+jprompt:(id,el)=>{const j=$('#jtxt');j.value=(j.value?j.value+'\n':'')+el.dataset.text;j.focus()},
+editJ:id=>{editJ=id;render();$('#jtxt').focus()},
+cancelJ:()=>{editJ=null;render()},
+delJ:id=>{S.journal=S.journal.filter(x=>x.id!==id);commit('Entry deleted')},
+reset:()=>{if(!armed){armed=true;render();setTimeout(()=>{armed=false;if(cur==='settings')render()},4000);return}
+S=JSON.parse(JSON.stringify(DEF));localStorage.removeItem('iw');armed=false;applyTheme();cur='overview';toast('Everything cleared');render()}
+};
+const FORMS={
+name:d=>{if(d.n.trim()){S.name=d.n.trim();commit('Welcome, '+S.name+'. Your workspace is ready.')}},
+task:d=>{let t=(d.t||'').trim();if(!t)return;let due=d.due||null;
+if(/\btomorrow\b/i.test(t)){due=addDays(1);t=t.replace(/\btomorrow\b/i,'')}
+else if(/\btoday\b/i.test(t)){due=today();t=t.replace(/\btoday\b/i,'')}
+S.tasks.unshift({id:uid(),t:t.replace(/\s+/g,' ').trim(),due,pri:d.pri||'medium',cat:d.cat||'Personal',done:false});commit('Task created')},
+event:d=>{const t=(d.t||'').trim();if(!t||!d.due)return;S.tasks.unshift({id:uid(),t,due:d.due,pri:'medium',cat:'Other',done:false});commit('Event added')},
+person:d=>{if(!d.n.trim())return;S.people.unshift({id:uid(),n:d.n.trim(),type:d.type,bday:d.bday||'',freq:+d.freq||14,notes:(d.notes||'').trim(),last:''});commit('Person added')},
+habit:d=>{if(!d.n.trim())return;S.habits.push({id:uid(),n:d.n.trim(),days:{}});commit('Habit added')},
+goal:d=>{if(!d.t.trim())return;S.goals.push({id:uid(),t:d.t.trim(),type:d.type,p:0});commit('Goal added')},
+journal:d=>{const text=(d.text||'').trim();if(!text)return;const tags=(d.tags||'').split(',').map(s=>s.trim()).filter(Boolean);
+if(editJ){const e=S.journal.find(x=>x.id===editJ);e.text=text;e.tags=tags;editJ=null;commit('Journal entry updated')}
+else{S.journal.unshift({id:uid(),date:today(),text,tags});commit('Journal entry saved')}},
+chat:d=>{const m=(d.m||'').trim();if(m){render();send(m)}}
+};
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&ACT[el.dataset.a])ACT[el.dataset.a](el.dataset.id,el)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f;if(FORMS[k])FORMS[k](Object.fromEntries(new FormData(f)))});
+document.addEventListener('change',e=>{const el=e.target,c=el.dataset.c;if(!c)return;
+if(c==='bal'){if(!AUTO.includes(el.dataset.k)){S.bal[el.dataset.k]=+el.value;commit()}return}
+if(c==='name'){S.name=el.value.trim();commit('Saved');return}
+if(c==='theme'){S.theme=el.value;applyTheme();commit();return}
+const it=[...S.tasks,...S.goals].find(x=>x.id===el.dataset.id);if(!it)return;
+if(c==='due')it.due=el.value||null;if(c==='pri')it.pri=el.value;if(c==='prog')it.p=+el.value;commit()});
+document.addEventListener('input',e=>{if(e.target.id==='jq'){jq=e.target.value;drawJList()}});
+
+applyTheme();
+render();
+if(typeof claude!=='undefined'&&claude.use){claude.use('sample').then(s=>{AI=s||null;if(cur==='ai')render()}).catch(()=>{AI=null;if(cur==='ai')render()})}else AI=null;
+</script>
+</body>
+</html>

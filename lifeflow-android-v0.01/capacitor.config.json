@@ -1,0 +1,6 @@
+{
+  "appId": "com.lifeflow.app",
+  "appName": "LifeFlow",
+  "webDir": "www",
+  "android": { "versionCode": 1, "versionName": "0.01" }
+}
